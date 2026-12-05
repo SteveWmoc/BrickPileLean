@@ -126,6 +126,7 @@ theorem ambientTimeEvolution_mem_finiteToeplitzAlgebra
   rw [StarSubalgebra.mem_map]
   exact ⟨a, ha, by simp⟩
 
+set_option maxHeartbeats 1000000 in
 /-- The time evolution restricted to the finite Toeplitz algebra as a star-algebra homomorphism. -/
 def finiteTimeEvolutionHom
     {S : Finset ℕ} (hS : ∀ p ∈ S, Nat.Prime p) (t : ℝ) :
@@ -134,6 +135,8 @@ def finiteTimeEvolutionHom
     ((ambientTimeStarAlgEquiv S t).toStarAlgHom.comp (finiteToeplitzAlgebra hS).subtype)
     (finiteToeplitzAlgebra hS)
     (fun a => by
+      change ambientTimeStarAlgEquiv S t (a : FiniteOperator S) ∈ finiteToeplitzAlgebra hS
+      rw [ambientTimeStarAlgEquiv_apply]
       exact ambientTimeEvolution_mem_finiteToeplitzAlgebra hS t a.2)
 
 @[simp] theorem finiteTimeEvolutionHom_coe
