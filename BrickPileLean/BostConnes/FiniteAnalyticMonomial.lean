@@ -89,6 +89,7 @@ theorem ambientTimeEvolution_toeplitzMonomial
   rw [ambientTimeStarAlgEquiv_apply, ambientTimeEvolution_shiftAdjoint]
   rw [smul_mul_smul]
 
+set_option maxHeartbeats 2000000 in
 /-- The restricted finite time evolution has the same monomial eigenvector formula. -/
 theorem finiteTimeEvolution_toeplitzMonomial
     {S : Finset ℕ} (hS : ∀ p ∈ S, Nat.Prime p) (t : ℝ)
@@ -97,6 +98,7 @@ theorem finiteTimeEvolution_toeplitzMonomial
       (timePhase t m * timePhase (-t) n) •
         finiteToeplitzMonomial hS m n := by
   apply Subtype.ext
+  rw [finiteTimeEvolution_coe]
   exact ambientTimeEvolution_toeplitzMonomial hS t m n
 
 end

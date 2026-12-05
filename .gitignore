@@ -1,0 +1,6 @@
+# Lake build and dependency artifacts
+/.lake/
+
+# Lean compiler artifacts from direct invocations
+*.olean
+*.ilean
