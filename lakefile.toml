@@ -10,3 +10,6 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "BrickPileLean"
+# Retain legacy module visibility until a dedicated module-system migration.
+# This Lake compatibility flag does not disable Lean lint or proof checking.
+allowNonModules = true
