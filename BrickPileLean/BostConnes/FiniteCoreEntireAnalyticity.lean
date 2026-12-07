@@ -35,7 +35,7 @@ theorem finiteToeplitzComplexTimeFamilyA_analyticOnNhd
     (i : finiteToeplitzMonomialIndex S) :
     AnalyticOnNhd ℂ
       (fun z : ℂ => finiteToeplitzComplexTimeFamilyA hS z i) Set.univ := by
-  letI := finiteToeplitzAlgebra_isBoundedSMul hS
+  let := finiteToeplitzAlgebra_isBoundedSMul hS
   unfold finiteToeplitzComplexTimeFamilyA
   exact
     (toeplitzMonomialComplexPhase_analyticOnNhd i.1 i.2).smul
@@ -76,7 +76,7 @@ theorem finiteToeplitzExpansionComplexTimeA_analyticOnNhd
     (c : finiteToeplitzMonomialIndex S →₀ ℂ) :
     AnalyticOnNhd ℂ
       (fun z : ℂ => finiteToeplitzExpansionComplexTimeA hS z c) Set.univ := by
-  letI := finiteToeplitzAlgebra_isBoundedSMul hS
+  let := finiteToeplitzAlgebra_isBoundedSMul hS
   classical
   induction c using Finsupp.induction with
   | zero =>
