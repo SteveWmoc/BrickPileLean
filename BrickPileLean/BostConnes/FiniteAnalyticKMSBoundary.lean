@@ -71,6 +71,8 @@ theorem finiteToeplitzExpansionComplexTimeA_mul_I
   unfold finiteToeplitzKMSBoundaryFamilyA
   rw [← finiteToeplitzMonomialKMSWeight_eq_complexPhase hS β m n]
 
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 2000000 in
 /-- On the real axis, the finite complex-time transform agrees with the
 already-defined real-time automorphism. -/
 theorem finiteToeplitzExpansionComplexTimeA_ofReal
@@ -87,7 +89,8 @@ theorem finiteToeplitzExpansionComplexTimeA_ofReal
   rcases i with ⟨m, n⟩
   unfold finiteToeplitzComplexTimeFamilyA
   unfold finiteToeplitzMonomialFamilyA
-  rw [map_smul]
+  rw [map_smul (finiteTimeEvolution hS t) (c (m, n))
+    (finiteToeplitzMonomial hS m n)]
   rw [finiteTimeEvolution_toeplitzMonomial]
   rw [toeplitzMonomialComplexPhase_ofReal]
 
