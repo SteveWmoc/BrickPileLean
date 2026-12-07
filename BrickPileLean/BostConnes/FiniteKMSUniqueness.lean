@@ -25,6 +25,8 @@ theorem IsFiniteToeplitzCoreKMS.monomial_eq_finiteGibbsStateCLM
     change 0 = gibbsExpectation S β (toeplitzMonomial hS m n)
     exact (gibbsExpectation_toeplitzMonomial_of_ne hS hβ hmn).symm
 
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 2000000 in
 /-- Equality with the finite Gibbs functional extends from standard monomials
 to every finite monomial expansion. -/
 theorem IsFiniteToeplitzCoreKMS.expansion_eq_finiteGibbsStateCLM
@@ -37,12 +39,12 @@ theorem IsFiniteToeplitzCoreKMS.expansion_eq_finiteGibbsStateCLM
       finiteGibbsStateCLM hS hβ (finiteToeplitzExpansionEvalA hS c) := by
   classical
   unfold finiteToeplitzExpansionEvalA
-  simp only [map_finsuppSum]
+  rw [map_finsuppSum φ, map_finsuppSum (finiteGibbsStateCLM hS hβ)]
   apply Finsupp.sum_congr
   intro i hi
   rcases i with ⟨m, n⟩
   unfold finiteToeplitzMonomialFamilyA
-  rw [map_smul, map_smul]
+  rw [map_smul φ, map_smul (finiteGibbsStateCLM hS hβ)]
   exact congrArg (fun z : ℂ => (c (m, n)) • z)
     (hφ.monomial_eq_finiteGibbsStateCLM hS hβ m n)
 

@@ -21,7 +21,7 @@ theorem finiteToeplitzMonomialFamily_linearIndependent
         i ∈ s → (i.2 : ℕ) = N → g i = 0 := by
     intro N
     induction N using Nat.strong_induction_on with
-    | h N ih =>
+    | ind N ih =>
         intro i hi hden
         rcases i with ⟨m, n⟩
         have hvec :

@@ -179,6 +179,8 @@ theorem finiteGibbsState_kms_toeplitzMonomial_smul
         (finiteToeplitzMonomial hS m n)
         a (finiteToeplitzMonomialKMSWeight β (m, n))).symm
 
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxHeartbeats 1000000 in
 /-- KMS boundary identity for one standard monomial against an arbitrary
 finite monomial expansion. -/
 theorem finiteGibbsState_kms_toeplitzMonomial_expansion
@@ -196,7 +198,7 @@ theorem finiteGibbsState_kms_toeplitzMonomial_expansion
   classical
   induction d using Finsupp.induction with
   | zero =>
-      simp
+      simp only [finiteToeplitzExpansionEvalA_zero, mul_zero, zero_mul]
   | single_add i a d hi ha ih =>
       rcases i with ⟨r, s⟩
       let M : finiteToeplitzAlgebra hS :=
@@ -297,6 +299,8 @@ theorem finiteGibbsState_kms_smul_toeplitzMonomial_expansion
         (finiteToeplitzMonomialKMSWeight β (m, n) •
           finiteToeplitzMonomial hS m n) a).symm
 
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxHeartbeats 1000000 in
 /-- KMS boundary identity for two arbitrary finite monomial expansions. -/
 theorem finiteGibbsState_kms_expansions
     {S : Finset ℕ} {β : ℝ}
@@ -311,7 +315,8 @@ theorem finiteGibbsState_kms_expansions
   classical
   induction c using Finsupp.induction with
   | zero =>
-      simp
+      simp only [finiteToeplitzExpansionEvalA_zero, finiteToeplitzExpansionKMSBoundaryA_zero,
+        zero_mul, mul_zero]
   | single_add i a c hi ha ih =>
       rcases i with ⟨m, n⟩
       let M : finiteToeplitzAlgebra hS :=
