@@ -16,6 +16,18 @@ theorem toeplitzMonomialComplexPhase_analyticOnNhd
     ((analyticOnNhd_id.mul analyticOnNhd_const).mul
       analyticOnNhd_const).cexp
 
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 2000000 in
+private theorem finiteToeplitzAlgebra_isBoundedSMul
+    {S : Finset ℕ} (hS : ∀ p ∈ S, Nat.Prime p) :
+    IsBoundedSMul ℂ (finiteToeplitzAlgebra hS) := by
+  apply IsBoundedSMul.of_norm_smul_le
+  intro r x
+  change ‖r • (x : FiniteOperator S)‖ ≤ ‖r‖ * ‖(x : FiniteOperator S)‖
+  exact norm_smul_le r (x : FiniteOperator S)
+
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 2000000 in
 /-- A standard finite Toeplitz monomial multiplied by its complex-time phase
 is an entire algebra-valued function of complex time. -/
 theorem finiteToeplitzComplexTimeFamilyA_analyticOnNhd
@@ -23,6 +35,7 @@ theorem finiteToeplitzComplexTimeFamilyA_analyticOnNhd
     (i : finiteToeplitzMonomialIndex S) :
     AnalyticOnNhd ℂ
       (fun z : ℂ => finiteToeplitzComplexTimeFamilyA hS z i) Set.univ := by
+  letI := finiteToeplitzAlgebra_isBoundedSMul hS
   unfold finiteToeplitzComplexTimeFamilyA
   exact
     (toeplitzMonomialComplexPhase_analyticOnNhd i.1 i.2).smul
@@ -54,6 +67,8 @@ theorem finiteToeplitzComplexTimeFamilyA_analyticOnNhd
   set_option synthInstance.maxHeartbeats 100000 in
     simp [finiteToeplitzExpansionComplexTimeA]
 
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 2000000 in
 /-- The complex-time continuation of every finite monomial expansion is
 entire as a function with values in the completed finite Toeplitz algebra. -/
 theorem finiteToeplitzExpansionComplexTimeA_analyticOnNhd
@@ -61,6 +76,7 @@ theorem finiteToeplitzExpansionComplexTimeA_analyticOnNhd
     (c : finiteToeplitzMonomialIndex S →₀ ℂ) :
     AnalyticOnNhd ℂ
       (fun z : ℂ => finiteToeplitzExpansionComplexTimeA hS z c) Set.univ := by
+  letI := finiteToeplitzAlgebra_isBoundedSMul hS
   classical
   induction c using Finsupp.induction with
   | zero =>
