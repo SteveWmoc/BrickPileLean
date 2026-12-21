@@ -1,3 +1,4 @@
+import Mathlib.Analysis.RCLike.Lemmas
 import BrickPileLean.TraceClass.Basic
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
 
@@ -18,6 +19,7 @@ variable {T : H →L[𝕜] H}
 /-- A rank-one operator factors through the locally compact scalar field. -/
 theorem isCompactOperator_rankOne (x y : H) :
     IsCompactOperator (InnerProductSpace.rankOne 𝕜 x y) := by
+  letI : ProperSpace 𝕜 := FiniteDimensional.proper_rclike 𝕜 𝕜
   rw [rankOne_def']
   exact (isCompactOperator_of_locallyCompactSpace_rng
     (ContinuousLinearMap.toSpanSingleton 𝕜 x)).comp_clm (innerSL 𝕜 y)
@@ -41,7 +43,8 @@ theorem norm_le (r : NuclearRepresentation T) :
 
 /-- Every finite partial sum is compact. -/
 theorem isCompactOperator_sum_rankOne (r : NuclearRepresentation T) (s : Finset ℕ) :
-    IsCompactOperator (∑ n ∈ s, InnerProductSpace.rankOne 𝕜 (r.left n) (r.right n)) := by
+    IsCompactOperator (show H →L[𝕜] H from
+      ∑ n ∈ s, InnerProductSpace.rankOne 𝕜 (r.left n) (r.right n)) := by
   exact (compactOperator (RingHom.id 𝕜) H H).sum_mem
     (fun n _ => isCompactOperator_rankOne (𝕜 := 𝕜) (r.left n) (r.right n))
 
