@@ -46,3 +46,4 @@ import BrickPileLean.BostConnes.FiniteGibbsPositive
 import BrickPileLean.BostConnes.FiniteGibbsCompact
 
 import BrickPileLean.TraceClass.Basic
+import BrickPileLean.TraceClass.Compact
