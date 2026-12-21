@@ -19,7 +19,7 @@ variable {T : H →L[𝕜] H}
 /-- A rank-one operator factors through the locally compact scalar field. -/
 theorem isCompactOperator_rankOne (x y : H) :
     IsCompactOperator (InnerProductSpace.rankOne 𝕜 x y) := by
-  letI : ProperSpace 𝕜 := FiniteDimensional.proper_rclike 𝕜 𝕜
+  let : ProperSpace 𝕜 := FiniteDimensional.proper_rclike 𝕜 𝕜
   rw [rankOne_def']
   exact (isCompactOperator_of_locallyCompactSpace_rng
     (ContinuousLinearMap.toSpanSingleton 𝕜 x)).comp_clm (innerSL 𝕜 y)
